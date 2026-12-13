@@ -8,9 +8,7 @@ Explore job opportunities and understand the market behind them, through a **rea
 
 [![Backend image](https://img.shields.io/docker/v/magdy288/workholic-backend/demo?label=backend%20image&logo=docker&logoColor=white&color=2496ED)](https://hub.docker.com/r/magdy288/workholic-backend)
 [![Frontend image](https://img.shields.io/docker/v/magdy288/workholic-frontend/demo?label=dashboard%20image&logo=docker&logoColor=white&color=2496ED)](https://hub.docker.com/r/magdy288/workholic-frontend)
-![Docker Compose](https://img.shields.io/badge/run%20with-Docker%20Compose-2496ED?logo=docker&logoColor=white)
-![Endpoints](https://img.shields.io/badge/API-10%20read%20endpoints-4c1)
-![Dashboard](https://img.shields.io/badge/dashboard-9%20pages-4c1)
+
 
 [Quick start](#quick-start) · [Features](#what-you-can-do-with-workholic) · [Dashboard](#dashboard-pages) · [API](#api-overview) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
