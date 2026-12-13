@@ -1,0 +1,57 @@
+services:
+  backend:
+    image: magdy288/workholic-backend:demo
+
+    environment:
+      LOG_LEVEL: INFO
+      DATA_SOURCE: local
+      JOBS_PARQUET_PATH: /data/jobs-market-normalized.parquet
+      API_KEY: ${API_KEY:-}
+
+    volumes:
+      - type: bind
+        source: ./demo-data
+        target: /data
+        read_only: true
+        bind:
+          create_host_path: false
+
+    ports:
+      - "8000:8000"
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  workholic:
+    image: magdy288/workholic-frontend:demo
+
+    environment:
+      WORKHOLIC_API_URL: http://backend:8000
+      WORKHOLIC_DB_URL: sqlite:////data/workholic.db
+      WORKHOLIC_UPSTREAM_SERVICE_KEY: ${API_KEY:-}
+      WORKHOLIC_ALLOW_SIGNUP: "true"
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - workholic_data:/data
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+volumes:
+  workholic_data:

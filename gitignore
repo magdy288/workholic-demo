@@ -1,0 +1,14 @@
+# Local configuration and secrets
+.env
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Partial dataset downloads created by run-demo.sh
+*.part
+
+# NOTE: demo-data/jobs-market-normalized.parquet is intentionally NOT ignored,
+# so the demo dataset ships with the repository.
